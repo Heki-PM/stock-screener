@@ -244,7 +244,7 @@ jobs:
           # Retry tylko przy problemach z połączeniem / 5xx (bez --max-time,
           # żeby wolna odpowiedź n8n nie powodowała podwójnego wywołania).
           curl -sf --retry 3 --retry-delay 20 --retry-connrefused --connect-timeout 20 \
-            -X POST "https://eve320-20320.mikrus.cloud/webhook/zhelektro-daily-refresh" \
+            -X POST "https://n8n.investingandstocks.com/webhook/zhelektro-daily-refresh" \
             -H "X-Webhook-Secret: ${{ secrets.N8N_WEBHOOK_SECRET }}" \
             -H "Content-Type: application/json" \
             -d "{\"date\": \"${DATE}\"}"
