@@ -1,20 +1,23 @@
 ### TradingView Watchlist – Screener główny
-### Wygenerowano: 2026-12-11 12:05 UTC
-### Liczba tickerow: 14
+### Wygenerowano: 2026-12-14 12:05 UTC
+### Liczba tickerow: 17
 ###
-### ── Strong BUY (13) ──
-QNC  ### Strong BUY | -66.9% | W:– | MTF:2/5 | Fuzzy:100.0 | Technology | SL:0.69 (-53.1%)
-FINV  ### Strong BUY | -51.7% | W:SC | MTF:2/5 | Fuzzy:87.5 | Financial Services | SL:2.14 (-26.2%)
-AGI  ### Strong BUY | -48.9% | W:Spring | MTF:1/5 M:RISK | Fuzzy:86.5 | Basic Materials | SL:23.89 (-15.2%)
-OPFI  ### Strong BUY | -48.8% | W:– | MTF:3/5 M:RISK | Fuzzy:70.0 | Financial Services | SL:5.45 (-8.9%)
-ECC  ### Strong BUY | -46.5% | W:SC | MTF:4/5 | Fuzzy:85.8 | Financial Services | SL:2.24 (-13.5%)
-HOOD  ### Strong BUY | -45.4% | W:A+AR | MTF:4/5 M:RISK | Fuzzy:76.8 | Financial Services | SL:60.65 (-12.4%)
-KMT  ### Strong BUY | -45.3% | W:Spring | MTF:4/5 M:RISK | Fuzzy:83.9 | Industrials | SL:20.96 (-10.7%)
-PGY  ### Strong BUY | -45.1% | W:– | MTF:3/5 | Fuzzy:80.4 | Financial Services | SL:12.67 (-13.9%)
-RVLV  ### Strong BUY | -37.6% | W:– | MTF:4/5 M:RISK | Fuzzy:79.1 | Consumer Cyclical | SL:17.88 (-9.6%)
-GPW:XTB  ### Strong BUY | -37.1% | W:– | MTF:2/5 | Fuzzy:91.3 | -- | SL:102.21 (-13.0%)
-AD  ### Strong BUY | -35.9% | W:⚠ Dist | MTF:1/5 M:RISK | Fuzzy:68.7 | Communication Services | SL:28.15 (-16.4%)
-SGHC  ### Strong BUY | -29.3% | W:⚠ Dist | MTF:1/5 M:RISK | Fuzzy:84.4* | Consumer Cyclical | SL:10.14 (-9.2%)
-INVA  ### Strong BUY | -25.0% | W:Faza B | MTF:4/5 M:RISK | Fuzzy:70.7* | Healthcare | SL:18.01 (-4.5%)
-### ── Turning Up (1) ──
-XXI  ### Turning Up | -68.2% | W:SC | MTF:4/5 | Fuzzy:90.9 | Financial Services | SL:3.21 (-12.5%)
+### ── Strong BUY (14) ──
+QFIN  ### Strong BUY | -66.7% | W:SC | MTF:2/5 | Fuzzy:86.3 | Financial Services | SL:3.85 (-36.3%)
+QNC  ### Strong BUY | -66.7% | W:SC | MTF:2/5 | Fuzzy:100.0 | Technology | SL:0.69 (-53.4%)
+BILI  ### Strong BUY | -64.9% | W:– | MTF:2/5 | Fuzzy:68.2* | Technology | SL:9.9 (-22.5%)
+FINV  ### Strong BUY | -50.1% | W:SC | MTF:2/5 | Fuzzy:87.5 | Financial Services | SL:2.21 (-26.3%)
+AGI  ### Strong BUY | -48.7% | W:Spring | MTF:3/5 M:RISK | Fuzzy:86.5 | Basic Materials | SL:23.89 (-15.5%)
+OPFI  ### Strong BUY | -47.6% | W:– | MTF:3/5 M:RISK | Fuzzy:70.0 | Financial Services | SL:5.45 (-11.1%)
+ECC  ### Strong BUY | -46.9% | W:SC | MTF:4/5 | Fuzzy:85.8 | Financial Services | SL:2.19 (-12.7%)
+PGY  ### Strong BUY | -44.7% | W:– | MTF:4/5 | Fuzzy:80.2 | Financial Services | SL:12.67 (-14.5%)
+KMT  ### Strong BUY | -43.0% | W:Spring | MTF:4/5 M:RISK | Fuzzy:82.5 | Industrials | SL:20.96 (-14.4%)
+NVT  ### Strong BUY | -40.0% | W:– | MTF:3/5 M:RISK | Fuzzy:66.6* | Industrials | SL:95.95 (-13.2%)
+RVLV  ### Strong BUY | -35.4% | W:– | MTF:2/5 M:RISK | Fuzzy:77.6 | Consumer Cyclical | SL:17.88 (-12.7%)
+AD  ### Strong BUY | -34.1% | W:⚠ Dist | MTF:1/5 M:RISK | Fuzzy:67.8 | Communication Services | SL:29.12 (-16.0%)
+AFYA  ### Strong BUY | -31.1% | W:A+AR | MTF:2/5 M:RISK | Fuzzy:71.9 | Consumer Cyclical | SL:9.38 (-15.7%)
+SGHC  ### Strong BUY | -29.5% | W:⚠ Dist | MTF:2/5 M:RISK | Fuzzy:84.5* | Consumer Cyclical | SL:10.14 (-9.0%)
+### ── Turning Up (3) ──
+XXI  ### Turning Up | -67.7% | W:SC | MTF:4/5 | Fuzzy:90.9 | Financial Services | SL:3.21 (-13.9%)
+NU  ### Turning Up | -33.5% | W:Spring | MTF:1/5 M:RISK | Fuzzy:68.3 | Financial Services | SL:11.12 (-11.9%)
+NTES  ### Turning Up | -24.2% | W:– | MTF:1/5 M:RISK | Fuzzy:80.1* | Technology | SL:97.3 (-11.7%)
