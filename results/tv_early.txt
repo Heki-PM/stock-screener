@@ -1,34 +1,31 @@
 ### TradingView Watchlist – Early D1
-### Wygenerowano: 2026-12-14 12:05 UTC
-### Liczba tickerow: 29
+### Wygenerowano: 2026-12-15 12:05 UTC
+### Liczba tickerow: 26
 ###
-### ── Early D1 (29) ──
-SATL  ### Early D1 | -79.3% | W:⚠ Dist | MTF:-- | Fuzzy:67.6 | Technology | SL:2.2 (-11.3%)
-OMXSTO:VOLCAR_B  ### Early D1 | -73.9% | W:SC | MTF:-- | Fuzzy:40.3 | -- | SL:nan PRZEBITY
-EURONEXT:STLAP  ### Early D1 | -70.0% | W:– | MTF:-- | Fuzzy:34.8 | -- | SL:nan PRZEBITY
-COIN  ### Early D1 | -63.7% | W:– | MTF:-- | Fuzzy:66.5 | Financial Services | SL:89.42 (-8.3%)
-MDXG  ### Early D1 | -61.6% | W:– | MTF:-- | Fuzzy:75.0 | Healthcare | SL:2.63 (-8.0%)
-ORCL  ### Early D1 | -60.9% | W:A+AR | MTF:-- | Fuzzy:60.5 | Technology | SL:91.35 (-6.0%)
-EURONEXT:BESI  ### Early D1 | -58.5% | W:– | MTF:-- | Fuzzy:80.6* | -- | SL:nan PRZEBITY
-HPP  ### Early D1 | -57.3% | W:A+AR | MTF:-- | Fuzzy:63.4 | Real Estate | SL:6.76 (-7.9%)
-BFAM  ### Early D1 | -56.2% | W:SC | MTF:-- | Fuzzy:25.5 | Consumer Cyclical | SL:44.04 (-4.7%)
-DAN  ### Early D1 | -48.5% | W:– | MTF:-- | Fuzzy:38.0 | Consumer Cyclical | SL:19.17 (-4.7%)
-TKC  ### Early D1 | -42.9% | W:A+AR | MTF:-- | Fuzzy:54.1 | Communication Services | SL:3.75 (-3.4%)
-OSL:TOM  ### Early D1 | -42.6% | W:SC | MTF:-- | Fuzzy:60.7 | -- | SL:nan PRZEBITY
-ADBE  ### Early D1 | -42.2% | W:SC | MTF:-- | Fuzzy:78.8 | Technology | SL:195.45 (-6.0%)
-NTNX  ### Early D1 | -41.1% | W:A+AR | MTF:-- | Fuzzy:74.3 | Technology | SL:42.15 (-5.9%)
-XETR:MBG  ### Early D1 | -37.0% | W:– | MTF:-- | Fuzzy:35.1 | -- | SL:nan PRZEBITY
-MIL:MONC  ### Early D1 | -35.0% | W:– | MTF:-- | Fuzzy:79.5 | -- | SL:nan PRZEBITY
-VIPS  ### Early D1 | -34.6% | W:– | MTF:-- | Fuzzy:65.1 | Consumer Cyclical | SL:11.74 (-6.9%)
-GPW:CPS  ### Early D1 | -31.2% | W:SOS | MTF:-- | Fuzzy:50.7 | -- | SL:nan PRZEBITY
-GOOD  ### Early D1 | -31.0% | W:SC | MTF:-- | Fuzzy:23.7 | Real Estate | SL:8.58 (-3.7%)
-ANGO  ### Early D1 | -30.8% | W:⚠ Dist | MTF:-- | Fuzzy:65.2 | Healthcare | SL:10.42 (-7.6%)
-EC  ### Early D1 | -30.7% | W:– | MTF:-- | Fuzzy:47.7 | Energy | SL:12.12 (-4.8%)
-OMER  ### Early D1 | -30.4% | W:Faza B | MTF:-- | Fuzzy:59.1 | Healthcare | SL:12.57 (-15.0%)
-EURONEXT:ASML  ### Early D1 | -30.0% | W:– | MTF:-- | Fuzzy:76.0 | -- | SL:nan PRZEBITY
-GDOT  ### Early D1 | -24.9% | W:SC | MTF:-- | Fuzzy:39.3 | Financial Services | SL:9.96 (-3.4%)
-NVGS  ### Early D1 | -23.2% | W:SOS | MTF:-- | Fuzzy:40.7 | Consumer Cyclical | SL:18.81 (-3.5%)
-DLO  ### Early D1 | -22.8% | W:Spring | MTF:-- | Fuzzy:63.0 | Industrials | SL:11.68 (-6.3%)
-GPW:PEO  ### Early D1 | -15.7% | W:– | MTF:-- | Fuzzy:32.2 | -- | SL:nan PRZEBITY
-BDN  ### Early D1 | -11.7% | W:– | MTF:-- | Fuzzy:27.3 | Real Estate | SL:2.69 (-8.5%)
-OMXSTO:SKF_B  ### Early D1 | -7.8% | W:– | MTF:-- | Fuzzy:35.7 | -- | SL:nan PRZEBITY
+### ── Early D1 (26) ──
+HTZ  ### Early D1 | -87.9% | W:⚠ Dist | MTF:-- | Fuzzy:80.0 | Consumer Cyclical | SL:0.88 (-11.1%)
+PONY  ### Early D1 | -83.0% | W:– | MTF:-- | Fuzzy:53.1 | Technology | SL:2.79 (-7.0%)
+EMBJ  ### Early D1 | -76.8% | W:– | MTF:-- | Fuzzy:48.5 | Industrials | SL:16.75 (-13.6%)
+MNRO  ### Early D1 | -71.3% | W:SC | MTF:-- | Fuzzy:49.5 | Consumer Cyclical | SL:5.82 (-10.6%)
+IBRX  ### Early D1 | -64.5% | W:Faza B | MTF:-- | Fuzzy:75.3 | Healthcare | SL:4.17 (-5.4%)
+EBS  ### Early D1 | -64.2% | W:Faza B | MTF:-- | Fuzzy:61.6 | Healthcare | SL:4.66 (-7.4%)
+HPP  ### Early D1 | -57.6% | W:A+AR | MTF:-- | Fuzzy:63.4 | Real Estate | SL:6.76 (-7.3%)
+NAVI  ### Early D1 | -57.0% | W:⚠ Dist | MTF:-- | Fuzzy:50.0 | Financial Services | SL:4.99 (-4.2%)
+STLN  ### Early D1 | -55.0% | W:⚠ Dist | MTF:-- | Fuzzy:38.2 | Healthcare | SL:2.86 (-10.9%)
+BUUU  ### Early D1 | -53.8% | W:⚠ Dist | MTF:-- | Fuzzy:59.1 | Consumer Cyclical | SL:2.98 (-20.3%)
+ALKT  ### Early D1 | -51.2% | W:Spring | MTF:-- | Fuzzy:68.6 | Technology | SL:11.11 (-6.9%)
+MBI  ### Early D1 | -48.4% | W:– | MTF:-- | Fuzzy:83.3 | Financial Services | SL:3.73 (-7.0%)
+GRAB  ### Early D1 | -47.8% | W:– | MTF:-- | Fuzzy:69.2 | Industrials | SL:2.67 (-4.6%)
+ADBE  ### Early D1 | -43.0% | W:– | MTF:-- | Fuzzy:79.3 | Technology | SL:195.45 (-4.6%)
+BURL  ### Early D1 | -40.9% | W:A+AR | MTF:-- | Fuzzy:34.2 | Consumer Cyclical | SL:210.0 (-6.1%)
+WIX  ### Early D1 | -40.2% | W:– | MTF:-- | Fuzzy:58.9 | Technology | SL:59.1 (-7.5%)
+OSL:TOM  ### Early D1 | -40.0% | W:SC | MTF:-- | Fuzzy:58.9 | -- | SL:76.43 (-7.0%)
+MIL:MONC  ### Early D1 | -35.5% | W:– | MTF:-- | Fuzzy:79.8 | -- | SL:36.09 (-3.1%)
+EZPW  ### Early D1 | -34.5% | W:– | MTF:-- | Fuzzy:68.8 | Consumer Cyclical | SL:22.78 (-6.3%)
+CNR  ### Early D1 | -34.1% | W:– | MTF:-- | Fuzzy:40.1 | Energy | SL:69.6 (-7.8%)
+NU  ### Early D1 | -33.9% | W:Spring | MTF:-- | Fuzzy:69.0 | Financial Services | SL:11.45 (-8.7%)
+GOOD  ### Early D1 | -31.5% | W:SC | MTF:-- | Fuzzy:24.4 | Real Estate | SL:8.58 (-3.1%)
+GDOT  ### Early D1 | -25.6% | W:Spring | MTF:-- | Fuzzy:40.1 | Financial Services | SL:9.96 (-2.5%)
+DLO  ### Early D1 | -23.8% | W:Spring | MTF:-- | Fuzzy:63.9 | Industrials | SL:11.68 (-5.1%)
+CDP  ### Early D1 | -18.9% | W:– | MTF:-- | Fuzzy:33.1 | Real Estate | SL:29.95 (-4.2%)
+ARLP  ### Early D1 | -16.8% | W:– | MTF:-- | Fuzzy:46.7 | Energy | SL:21.83 (-4.2%)
