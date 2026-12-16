@@ -1,17 +1,19 @@
 ### TradingView Watchlist – Screener główny
-### Wygenerowano: 2026-12-15 12:05 UTC
-### Liczba tickerow: 11
+### Wygenerowano: 2026-12-16 12:06 UTC
+### Liczba tickerow: 13
 ###
-### ── Strong BUY (9) ──
-LU  ### Strong BUY | -75.0% | W:A+AR | MTF:2/5 | Fuzzy:73.0 | Financial Services | SL:5.79 (-27.9%)
-XXI  ### Strong BUY | -66.0% | W:SC | MTF:3/5 | Fuzzy:90.9 | Financial Services | SL:3.21 (-17.9%)
-SWRD  ### Strong BUY | -60.2% | W:– | MTF:1/5 | Fuzzy:100.0 | Financial Services | FUND?
-RMBS  ### Strong BUY | -54.0% | W:SOS | MTF:3/5 M:RISK | Fuzzy:86.5 | Technology | SL:61.64 (-23.1%)
-HOOD  ### Strong BUY | -47.2% | W:A+AR | MTF:2/5 M:RISK | Fuzzy:76.8 | Financial Services | SL:60.65 (-9.4%)
-TLK  ### Strong BUY | -47.1% | W:– | MTF:1/5 M:RISK | Fuzzy:70.5* | Communication Services | SL:10.67 (-7.1%)
-NRIX  ### Strong BUY | -45.7% | W:– | MTF:3/5 | Fuzzy:93.8 | Healthcare | SL:13.01 (-15.1%)
-EGO  ### Strong BUY | -43.2% | W:SOS | MTF:3/5 M:RISK | Fuzzy:80.1* | Basic Materials | SL:24.73 (-14.3%)
-RVLV  ### Strong BUY | -36.2% | W:– | MTF:1/5 M:RISK | Fuzzy:78.1 | Consumer Cyclical | SL:18.22 (-9.9%)
-### ── Turning Up (2) ──
-CSHR  ### Turning Up | -70.6% | W:– | MTF:2/5 | Fuzzy:85.4* | Financial Services | SL:2.74 (-10.7%)
-BHF  ### Turning Up | -55.9% | W:Faza B | MTF:3/5 M:RISK | Fuzzy:70.5 | Financial Services | SL:26.54 (-10.0%)
+### ── Strong BUY (10) ──
+LU  ### Strong BUY | -74.2% | W:A+AR | MTF:2/5 | Fuzzy:73.0 | Financial Services | SL:5.79 (-30.1%)
+XXI  ### Strong BUY | -61.9% | W:SC | MTF:3/5 | Fuzzy:90.9 | Financial Services | SL:3.21 (-26.7%)
+SWRD  ### Strong BUY | -58.7% | W:– | MTF:1/5 | Fuzzy:100.0 | Financial Services | FUND?
+RMBS  ### Strong BUY | -53.0% | W:SOS | MTF:1/5 M:RISK | Fuzzy:86.5 | Technology | SL:61.64 (-24.7%)
+TLK  ### Strong BUY | -47.5% | W:– | MTF:1/5 M:RISK | Fuzzy:70.5* | Communication Services | SL:10.67 (-6.4%)
+OSL:NHY  ### Strong BUY | -46.3% | W:– | MTF:4/5 M:RISK | Fuzzy:71.4 | -- | SL:61.82 (-4.4%)
+NRIX  ### Strong BUY | -45.3% | W:– | MTF:3/5 | Fuzzy:93.8 | Healthcare | SL:13.01 (-15.7%)
+EGO  ### Strong BUY | -43.0% | W:SOS | MTF:1/5 M:RISK | Fuzzy:80.0* | Basic Materials | SL:24.73 (-14.5%)
+RVLV  ### Strong BUY | -36.7% | W:– | MTF:1/5 M:RISK | Fuzzy:78.5 | Consumer Cyclical | SL:18.22 (-9.1%)
+NTES  ### Strong BUY | -25.3% | W:– | MTF:2/5 M:RISK | Fuzzy:80.9* | Technology | SL:97.89 (-9.9%)
+### ── Turning Up (3) ──
+PODD  ### Turning Up | -52.9% | W:Spring | MTF:4/5 | Fuzzy:89.7 | Healthcare | SL:125.23 (-11.3%)
+PGEN  ### Turning Up | -48.7% | W:A+AR | MTF:3/5 | Fuzzy:83.6* | Healthcare | SL:4.25 (-7.8%)
+PURR  ### Turning Up | -48.4% | W:⚠ Dist | MTF:2/5 | Fuzzy:93.8 | Financial Services | SL:6.78 (-10.9%)
