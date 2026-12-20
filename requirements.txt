@@ -1,7 +1,25 @@
-yfinance>=0.2.36
-pandas>=2.0.0
-numpy>=1.24.0
-requests>=2.31.0
-lxml>=4.9.0
-html5lib>=1.1
-beautifulsoup4>=4.12.0
+# Wersje z udanego przebiegu screenera 2026-12-18 (komplet z zależnościami). Aktualizacja: podnieś wersje,
+# uruchom workflow na gałęzi testowej i sprawdź OSV (Site_update/execution/osv_check.py).
+# Gdy Yahoo zmieni API i screener zwraca puste dane, zacznij od nowszego yfinance.
+beautifulsoup4==4.15.0
+certifi==2026.11.20
+cffi==2.1.1
+charset_normalizer==3.5.3
+curl_cffi==0.17.1
+idna==3.22
+lxml==6.2.1
+numpy==2.4.6
+pandas==3.1.2
+peewee==4.5.3
+platformdirs==4.16.0
+protobuf==7.37.0
+pycparser==3.12
+python-dateutil==4.0.0
+pytz==2026.6
+requests==2.34.2
+soupsieve==4.1.5
+typing-extensions==4.16.0
+tzdata==2026.6
+urllib3==2.8.1
+websockets==17.4
+yfinance==1.9.0
