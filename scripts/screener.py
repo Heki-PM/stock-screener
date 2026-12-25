@@ -1862,7 +1862,7 @@ _SEC_CASH    = ["CashAndCashEquivalentsAtCarryingValue", "Cash",
 # Wskaźniki (QR, D/E, marża, ROIC) są niezależne od waluty. EPS i przychody zostają w walucie
 # sprawozdania (pole fin_currency) i dotyczą akcji ZWYKŁEJ, nie ADR -> kapitalizacja z Yahoo fast_info.
 SEC_FOREIGN_FORMS          = ("20-F", "40-F", "20-F/A", "40-F/A")
-SEC_PARSER_VERSION         = 3     # zmiana -> rekordy i odmowy policzone starszym parserem pobieramy ponownie
+SEC_PARSER_VERSION         = 4     # zmiana -> rekordy i odmowy policzone starszym parserem pobieramy ponownie
 SEC_MAX_STALE_DAYS_FOREIGN = 500   # raport roczny publikowany do 4 mies. po końcu roku obrotowego
 
 _SEC_CONCEPTS = {
@@ -1991,6 +1991,25 @@ def _ifrs_debt(facts, bs_end, cur, eq, cl):
     return None             # bilans bez podziału (banki, ubezpieczyciele) -> D/E nieznane
 
 
+def _sec_fix_share_scale(avg, others, facts, C, cur, eps_unit, tx):
+    """Średnia liczba akcji zgłoszona w złej skali (TBLA, RPAY: 1000x za duża; TEM, VPG: 1000x za mała).
+    Zostaje bez zmian, gdy potwierdza ją inna świeża liczba akcji (others). Wzorzec: mediana zysk netto / EPS
+    z ostatnich 8 kwartałów (pojedynczy błędny EPS jej nie zmienia). Korygujemy tylko różnicę rzędu 1000x."""
+    if any(1 / 3 <= avg / o <= 3 for o in others):
+        return avg
+    ni  = dict(_sec_duration_series(facts, C["ni"], cur, tx)[0])
+    eps = dict(_sec_duration_series(facts, C["eps"], eps_unit, tx)[0])
+    implied = [abs(ni[e] / eps[e]) for e in sorted(set(ni) & set(eps), reverse=True)[:8] if ni[e] and abs(eps[e]) >= 0.01]
+    if len(implied) < 2:
+        return avg
+    ratio = avg / float(np.median(implied))
+    if 300 <= ratio <= 3000:
+        return avg / 1000
+    if 1 / 3000 <= ratio <= 1 / 300:
+        return avg * 1000
+    return avg
+
+
 def _sec_is_investment_co(facts, tx, cur, bs_end):
     """BDC / fundusz: raportuje NAV na akcję (us-gaap NetAssetValuePerShare) w ostatnim bilansie."""
     if tx != "us-gaap":
@@ -2113,7 +2132,7 @@ def sec_parse_companyfacts(facts):
     sq, _sa = _sec_duration_series(facts, ["WeightedAverageNumberOfDilutedSharesOutstanding",
                                            "WeightedAverageNumberOfSharesOutstandingBasic"], unit="shares")
     if sq and _days(sq[0][0], bs_end) <= 200 and sq[0][1] > 0:
-        cands.append(sq[0][1])
+        cands.append(_sec_fix_share_scale(sq[0][1], cands, facts, C, cur, eps_unit, tx))
     shares = max(cands) if cands else None
 
     # EPS po splicie: Q4 = rok - Q1..Q3 miesza liczby akcji sprzed i po splicie (EPS dodatni przy stracie; BKNG 168
