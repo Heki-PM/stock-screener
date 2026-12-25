@@ -65,6 +65,7 @@ import pandas as pd
 import numpy as np
 import requests
 import json
+import math
 import re
 import html as _html
 import os
@@ -1606,6 +1607,9 @@ SEC_MAX_STALE_DAYS = 400      # najnowszy bilans starszy niż to -> dane nieaktu
 SEC_BREAKER_FAILS  = 15
 # ROIC liczony tylko, gdy kapitał zainwestowany >= tyle aktywów (inaczej mianownik ~0 -> absurd)
 SEC_MIN_IC_SHARE   = 0.05
+# Przepływ (przychody, zysk…) kończący się tyle dni przed bilansem = stara nazwa pozycji -> brak danych.
+# Rok obrotowy może kończyć się do ~9 mies. przed ostatnim bilansem kwartalnym.
+SEC_MAX_FLOW_LAG_DAYS = 300
 
 _sec_lock        = _threading.Lock()
 _sec_last_call   = [0.0]
@@ -1744,19 +1748,22 @@ def _sec_duration_series(facts, concepts, unit="USD", taxonomy="us-gaap"):
       quarters: [(end, val)] kwartały (~3 mies.), malejąco po dacie, z dopełnionym Q4
                 (Q4 = rok obrotowy - Q1 - Q2 - Q3, bo 10-K zwykle nie raportuje Q4 osobno)
       annual:   (end, val) najnowszy pełny rok obrotowy albo None
-    Spośród kilku nazw pozycji (spółki zmieniają tagi w czasie) wybiera tę z najświeższymi danymi.
+    Spośród kilku nazw pozycji (spółki zmieniają tagi w czasie) wybiera tę z najświeższym TTM – nie z najświeższym
+    dowolnym wierszem, bo ten bywa pojedynczym kwartałem, a TTM cofa się wtedy o lata (ALLE: przychody z 2017).
     """
     best = None
     for c in concepts:
-        rows = _sec_facts(facts, c, unit, taxonomy)
-        if not rows:
+        quarters, annual = _sec_split_periods(_sec_facts(facts, c, unit, taxonomy))
+        if not quarters and not annual:
             continue
-        latest = max(r["end"] for r in rows)
-        if best is None or latest > best[0]:
-            best = (latest, rows)
-    if best is None:
-        return [], None
-    rows = best[1]
+        key = (_sec_ttm(quarters, annual)[1] or "", quarters[0][0] if quarters else "")
+        if best is None or key > best[0]:
+            best = (key, quarters, annual)
+    return (best[1], best[2]) if best else ([], None)
+
+
+def _sec_split_periods(rows):
+    """Fakty jednej pozycji -> (kwartały z dopełnionym Q4, najnowszy rok obrotowy)."""
     q, a = {}, {}
     for r in rows:
         if not r.get("start"):
@@ -1855,13 +1862,14 @@ _SEC_CASH    = ["CashAndCashEquivalentsAtCarryingValue", "Cash",
 # Wskaźniki (QR, D/E, marża, ROIC) są niezależne od waluty. EPS i przychody zostają w walucie
 # sprawozdania (pole fin_currency) i dotyczą akcji ZWYKŁEJ, nie ADR -> kapitalizacja z Yahoo fast_info.
 SEC_FOREIGN_FORMS          = ("20-F", "40-F", "20-F/A", "40-F/A")
-SEC_PARSER_VERSION         = 2     # zmiana -> ponowna próba dla spółek odrzuconych przez starszy parser
+SEC_PARSER_VERSION         = 3     # zmiana -> rekordy i odmowy policzone starszym parserem pobieramy ponownie
 SEC_MAX_STALE_DAYS_FOREIGN = 500   # raport roczny publikowany do 4 mies. po końcu roku obrotowego
 
 _SEC_CONCEPTS = {
     "us-gaap": {
         "revenue": _SEC_REVENUE, "cogs": _SEC_COGS, "eps": _SEC_EPS, "gp": ["GrossProfit"],
         "op": ["OperatingIncomeLoss"], "tax": ["IncomeTaxExpenseBenefit"], "pretax": _SEC_PRETAX,
+        "ni": ["NetIncomeLossAvailableToCommonStockholdersBasic", "NetIncomeLoss", "ProfitLoss"],
         "assets": ["Assets"], "cl": ["LiabilitiesCurrent"], "ca": ["AssetsCurrent"],
         "inv": ["InventoryNet", "InventoryGross"], "cash": _SEC_CASH, "equity": _SEC_EQUITY,
         "liabilities": "Liabilities",
@@ -1873,6 +1881,7 @@ _SEC_CONCEPTS = {
                 "BasicAndDilutedEarningsLossPerShare"],
         "gp": ["GrossProfit"], "op": ["ProfitLossFromOperatingActivities"],
         "tax": ["IncomeTaxExpenseContinuingOperations"], "pretax": ["ProfitLossBeforeTax"],
+        "ni": ["ProfitLossAttributableToOwnersOfParent", "ProfitLoss"],
         "assets": ["Assets"], "cl": ["CurrentLiabilities"], "ca": ["CurrentAssets"],
         "inv": ["Inventories"], "cash": ["CashAndCashEquivalents"],
         "equity": ["EquityAttributableToOwnersOfParent", "Equity"],
@@ -2013,9 +2022,6 @@ def sec_parse_companyfacts(facts):
     tax_q, tax_a = _sec_duration_series(facts, C["tax"], cur, tx)
     pt_q,  pt_a  = _sec_duration_series(facts, C["pretax"], cur, tx)
 
-    sales, sales_end = _sec_ttm(rev_q, rev_a)
-    eps_ttm, eps_end = _sec_ttm(eps_q, eps_a)
-
     # Bilans: najnowszy dzień bilansowy wg aktywów; reszta pozycji z tego samego dnia
     assets, bs_end = _sec_instant(facts, C["assets"], cur, tx)
     if bs_end is None:
@@ -2023,6 +2029,14 @@ def sec_parse_companyfacts(facts):
     max_stale = SEC_MAX_STALE_DAYS_FOREIGN if foreign else SEC_MAX_STALE_DAYS
     if _days(bs_end, pd.Timestamp.now()) > max_stale:
         return None, "dane_nieaktualne"
+
+    def _ttm(quarters, annual):
+        """TTM tylko z okresu bliskiego bilansowi; starsze = brak danych (AMZN: zysk brutto z 2009)."""
+        v, e = _sec_ttm(quarters, annual)
+        return (None, None) if e and _days(e, bs_end) > SEC_MAX_FLOW_LAG_DAYS else (v, e)
+
+    sales, sales_end = _ttm(rev_q, rev_a)
+    eps_ttm, _ = _ttm(eps_q, eps_a)
     if sales is None and eps_ttm is None:
         return None, "brak_przychodow_i_eps"
 
@@ -2041,21 +2055,20 @@ def sec_parse_companyfacts(facts):
     # Debt/Equity
     de = round(debt / eq, 3) if debt is not None and eq and eq > 0 else None
 
-    # Marża brutto (TTM, a gdy brak – rok obrotowy)
-    gp, _ = _sec_ttm(gp_q, gp_a)
-    if gp is None:
-        cogs, _ = _sec_ttm(cogs_q, cogs_a)
-        if cogs is not None and sales:
-            gp = sales - cogs
+    # Marża brutto (TTM, a gdy brak – rok obrotowy); licznik i mianownik z tego samego okresu
+    gp, gp_end = _ttm(gp_q, gp_a)
+    if gp is None or gp_end != sales_end:
+        cogs, cogs_end = _ttm(cogs_q, cogs_a)
+        gp = sales - cogs if cogs is not None and sales and cogs_end == sales_end else None
     gm = round(gp / sales, 4) if gp is not None and sales else None
 
     # ROIC = EBIT*(1-t) / (aktywa - zob. bieżące - gotówka) – ten sam wzór co _calc_roic
     roic = None
-    ebit, _ = _sec_ttm(op_q, op_a)
+    ebit, _ = _ttm(op_q, op_a)
     if ebit is not None:
         tax_rate = 0.21
-        tp, _ = _sec_ttm(tax_q, tax_a)
-        pt, _ = _sec_ttm(pt_q, pt_a)
+        tp, _ = _ttm(tax_q, tax_a)
+        pt, _ = _ttm(pt_q, pt_a)
         if tp and pt and pt != 0:
             tax_rate = max(0.0, min(0.5, tp / pt))
         ic = assets - (cl or 0.0) - cash
@@ -2102,6 +2115,20 @@ def sec_parse_companyfacts(facts):
     if sq and _days(sq[0][0], bs_end) <= 200 and sq[0][1] > 0:
         cands.append(sq[0][1])
     shares = max(cands) if cands else None
+
+    # EPS po splicie: Q4 = rok - Q1..Q3 miesza liczby akcji sprzed i po splicie (EPS dodatni przy stracie; BKNG 168
+    # zamiast ~9,5). Gdy EPS ma inny znak niż zysk netto TTM albo różni się od zysku na akcję ponad 3x, bierzemy
+    # zysk netto / liczba akcji (bez liczby akcji, np. 20-F, tylko znak: ±0,01). Zmiany kwartalne EPS wtedy pomijamy,
+    # bo porównywałyby różne liczby akcji.
+    ni, _ = _ttm(*_sec_duration_series(facts, C["ni"], cur, tx))
+    if eps_ttm is not None and ni:
+        per_share = ni / shares if shares else math.copysign(0.01, ni)
+        if eps_ttm * per_share < 0 or (shares and (abs(per_share) >= 0.05 or abs(eps_ttm) >= 1) and
+                                       not 1 / 3 <= abs(eps_ttm / per_share) <= 3):
+            eps_ttm = per_share
+            if abs(eps_ttm) < 0.01:                   # po zaokrągleniu do 2 miejsc ma zostać znak
+                eps_ttm = math.copysign(0.01, eps_ttm)
+            q0 = q1 = q4 = eps_yoy = None
 
     return {
         "eps_ttm":       round(eps_ttm, 2) if eps_ttm is not None else None,
@@ -2198,6 +2225,8 @@ def _fetch_fundamentals_sec(symbol, weekly_data):
                 cached = None
             else:
                 return None
+        elif "_rejected" not in cached and cached.pop("_v", None) != SEC_PARSER_VERSION:
+            cached = None                    # liczby ze starszego parsera (cache żyje 72 h)
     if cached is not None:
         if "_rejected" not in cached:
             cached["_from_cache"] = True     # jak rekordy z cache Yahoo (ten sam kształt wiersza)
@@ -2288,7 +2317,7 @@ def _fetch_fundamentals_sec(symbol, weekly_data):
         "fin_currency": fin_cur,
         "fin_report": "20-F" if foreign else "10-K/Q",
     }
-    _sec_write_cache(cpath, rec)
+    _sec_write_cache(cpath, {**rec, "_v": SEC_PARSER_VERSION})
     return rec
 
 
