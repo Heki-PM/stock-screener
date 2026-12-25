@@ -2118,10 +2118,10 @@ def sec_parse_companyfacts(facts):
 
     # EPS po splicie: Q4 = rok - Q1..Q3 miesza liczby akcji sprzed i po splicie (EPS dodatni przy stracie; BKNG 168
     # zamiast ~9,5). Gdy EPS ma inny znak niż zysk netto TTM albo różni się od zysku na akcję ponad 3x, bierzemy
-    # zysk netto / liczba akcji, a zmiany kwartalne EPS pomijamy (porównywałyby różne liczby akcji).
+    # zysk netto / liczba akcji (bez liczby akcji, np. 20-F, tylko znak: ±0,01), a zmiany kwartalne EPS pomijamy (porównywałyby różne liczby akcji).
     ni, _ = _ttm(*_sec_duration_series(facts, C["ni"], cur, tx))
-    if eps_ttm is not None and ni and shares:
-        per_share = ni / shares
+    if eps_ttm is not None and ni:
+        per_share = ni / shares if shares else math.copysign(0.01, ni)
         if eps_ttm * per_share < 0 or (abs(per_share) >= 0.05 and not 1 / 3 <= abs(eps_ttm / per_share) <= 3):
             eps_ttm = per_share
             if abs(eps_ttm) < 0.01:                   # po zaokrągleniu do 2 miejsc ma zostać znak
