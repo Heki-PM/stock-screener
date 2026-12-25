@@ -87,7 +87,7 @@ Wszystko trafia do katalogu [`results/`](results/) i na GitHub Pages.
 | `to_analyze.json` | wybrane spółki do dalszej analizy |
 | `forward_test.html`, `forward_test.json` | wyniki forward-testu |
 
-Katalogi `docs/`, `results_all/` i `static/` oraz pliki `results/*_all.json` i `results/*_all.csv` pochodzą z maja 2026 r. i nie są już aktualizowane.
+Plik `results/results_all.json` pochodzi z maja 2026 r. i nie jest aktualizowany. Bieżący Full Scan to `results.json`.
 
 Przed użyciem listy sprawdź w `meta.json` pole `data_quality.level`. Wartość `degraded` lub `poor` oznacza, że dużej części listy głównej brakuje danych, zwykle z powodu limitów Yahoo.
 
