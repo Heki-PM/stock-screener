@@ -1008,7 +1008,39 @@ def bulk_download(tickers, period, interval, min_coverage=0.3):
                    for b in batches if b}
         for future in as_completed(futures):
             result.update(future.result())
+    if interval == "1wk":
+        _fix_open_week_close(result)
     return result
+
+
+def _fix_open_week_close(data):
+    """
+    Yahoo potrafi zwrócić świecę trwającego tygodnia z samym wolumenem (puste OHLC, 28.12.2026:
+    giełdy EU). Taka świeca psuje SMI i gubi sygnały. Ceny uzupełniamy z danych dziennych
+    tego tygodnia; gdy ich nie ma, świecę usuwamy (zostaje ostatni pełny tydzień).
+    """
+    broken = [t for t, df in data.items() if pd.isna(df["Close"].iloc[-1])]
+    if not broken:
+        return
+    daily = bulk_download(broken, period="3mo", interval="1d", min_coverage=0.8)
+    filled = 0
+    for t in broken:
+        df = data[t].copy()
+        bar = df.index[-1]
+        days = daily.get(t)
+        if days is not None:
+            week_start = pd.Timestamp(bar).tz_localize(None)
+            days = days[days.index.tz_localize(None) >= week_start].dropna(subset=["Close"])
+        if days is None or days.empty:
+            data[t] = df.iloc[:-1]
+            continue
+        df.loc[bar, ["Open", "High", "Low", "Close"]] = [
+            float(days["Open"].iloc[0]), float(days["High"].max()),
+            float(days["Low"].min()), float(days["Close"].iloc[-1])]
+        data[t] = df
+        filled += 1
+    print(f"      Swieca W1 bez zamkniecia: {len(broken)} tickerow "
+          f"(uzupelniono z D1: {filled}, usunieto swiece: {len(broken) - filled})")
 
 # ══════════════════════════════════════════════════════════════
 #  FAZA 1 – Tygodniowe sygnały SMI + Wyckoff
