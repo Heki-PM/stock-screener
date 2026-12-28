@@ -1,8 +1,8 @@
 ### TradingView Watchlist – Early D1
-### Wygenerowano: 2026-12-25 12:07 UTC
-### Liczba tickerow: 173
+### Wygenerowano: 2026-12-28 12:06 UTC
+### Liczba tickerow: 190
 ###
-### ── Early D1 (173) ──
+### ── Early D1 (190) ──
 GTM  ### Early D1 | -78.9% | W:A+AR | MTF:-- | Fuzzy:51.0 | Technology | SL:2.12 (-6.6%)
 WHR  ### Early D1 | -77.4% | W:A+AR | MTF:-- | Fuzzy:22.9 | Consumer Cyclical | SL:19.19 (-9.3%)
 EMBJ  ### Early D1 | -75.4% | W:A+AR | MTF:-- | Fuzzy:48.5 | Industrials | SL:18.59 (-9.4%)
@@ -33,6 +33,7 @@ BUUU  ### Early D1 | -53.7% | W:⚠ Dist | MTF:-- | Fuzzy:59.1 | Consumer Cyclic
 CAI  ### Early D1 | -53.6% | W:SOS | MTF:-- | Fuzzy:72.5* | Healthcare | SL:15.54 (-8.2%)
 GOOS  ### Early D1 | -53.0% | W:Spring | MTF:-- | Fuzzy:65.1 | Consumer Cyclical | SL:6.3 (-7.5%)
 REI  ### Early D1 | -52.5% | W:Spring | MTF:-- | Fuzzy:43.3 | Energy | SL:0.88 (-7.4%)
+EURONEXT:KER  ### Early D1 | -52.3% | W:– | MTF:-- | Fuzzy:63.9 | -- | SL:nan PRZEBITY
 ERO  ### Early D1 | -51.0% | W:SC | MTF:-- | Fuzzy:62.1 | Basic Materials | SL:18.7 (-6.5%)
 JANX  ### Early D1 | -50.9% | W:– | MTF:-- | Fuzzy:64.8 | Healthcare | SL:9.54 (-4.4%)
 PATH  ### Early D1 | -50.7% | W:Faza B | MTF:-- | Fuzzy:81.9* | Technology | SL:8.74 (-5.8%)
@@ -49,28 +50,30 @@ CTVA  ### Early D1 | -46.8% | W:⚠ Dist | MTF:-- | Fuzzy:79.4 | Consumer Defens
 PAX  ### Early D1 | -44.9% | W:A+AR | MTF:-- | Fuzzy:70.6 | Financial Services | SL:8.55 (-7.8%)
 GDRX  ### Early D1 | -44.7% | W:– | MTF:-- | Fuzzy:66.6 | Technology | SL:1.8 (-16.3%)
 XPRO  ### Early D1 | -44.0% | W:SC | MTF:-- | Fuzzy:49.3 | Energy | SL:9.44 (-12.3%)
-TEAM  ### Early D1 | -44.0% | W:– | MTF:-- | Fuzzy:56.5 | Technology | SL:119.39 (-7.2%)
 FDMT  ### Early D1 | -44.0% | W:– | MTF:-- | Fuzzy:65.9 | Healthcare | SL:8.96 (-5.5%)
-DNUT  ### Early D1 | -43.3% | W:⚠ Dist | MTF:-- | Fuzzy:33.6 | Consumer Defensive | SL:2.44 (-14.4%)
+TEAM  ### Early D1 | -44.0% | W:– | MTF:-- | Fuzzy:56.5 | Technology | SL:119.39 (-7.2%)
 SRPT  ### Early D1 | -43.3% | W:Faza B | MTF:-- | Fuzzy:57.8 | Healthcare | SL:12.76 (-8.8%)
+DNUT  ### Early D1 | -43.3% | W:⚠ Dist | MTF:-- | Fuzzy:33.6 | Consumer Defensive | SL:2.44 (-14.4%)
 LVS  ### Early D1 | -43.2% | W:– | MTF:-- | Fuzzy:58.8 | Consumer Cyclical | SL:33.56 (-8.3%)
 OBE  ### Early D1 | -42.8% | W:⚠ Dist | MTF:-- | Fuzzy:71.1 | Energy | SL:7.64 (-8.5%)
 CCS  ### Early D1 | -41.9% | W:– | MTF:-- | Fuzzy:65.8 | Consumer Cyclical | SL:41.24 (-4.6%)
 CRM  ### Early D1 | -41.3% | W:– | MTF:-- | Fuzzy:53.2 | Technology | SL:151.19 (-3.5%)
+EURONEXT:MC  ### Early D1 | -41.2% | W:– | MTF:-- | Fuzzy:64.9 | -- | SL:nan PRZEBITY
 GRBK  ### Early D1 | -41.1% | W:– | MTF:-- | Fuzzy:50.9 | Consumer Cyclical | SL:46.64 (-4.8%)
 GPRK  ### Early D1 | -41.1% | W:⚠ Dist | MTF:-- | Fuzzy:56.4 | Energy | SL:7.24 (-6.5%)
 PIPR  ### Early D1 | -40.6% | W:A+AR | MTF:-- | Fuzzy:71.3 | Financial Services | SL:53.1 (-3.4%)
+GPW:KGH  ### Early D1 | -40.2% | W:– | MTF:-- | Fuzzy:34.1 | -- | SL:nan PRZEBITY
 MC  ### Early D1 | -39.5% | W:SC | MTF:-- | Fuzzy:68.3 | Financial Services | SL:43.46 (-4.2%)
 CRUS  ### Early D1 | -39.4% | W:– | MTF:-- | Fuzzy:87.7 | Technology | SL:101.3 (-7.3%)
 SSL  ### Early D1 | -39.3% | W:⚠ Dist | MTF:-- | Fuzzy:72.5* | Energy | SL:10.22 (-7.4%)
-EZPW  ### Early D1 | -38.8% | W:– | MTF:-- | Fuzzy:69.6 | Consumer Cyclical | SL:21.25 (-6.5%)
 BCC  ### Early D1 | -38.8% | W:– | MTF:-- | Fuzzy:45.5 | Industrials | SL:53.54 (-3.7%)
+EZPW  ### Early D1 | -38.8% | W:– | MTF:-- | Fuzzy:69.6 | Consumer Cyclical | SL:21.25 (-6.5%)
 CAL  ### Early D1 | -38.1% | W:SC | MTF:-- | Fuzzy:40.9 | Industrials | SL:8.23 (-10.7%)
-MIL:MONC  ### Early D1 | -37.8% | W:– | MTF:-- | Fuzzy:81.5 | -- | SL:34.21 (-4.7%)
+MIL:MONC  ### Early D1 | -37.8% | W:– | MTF:-- | Fuzzy:81.5 | -- | SL:nan PRZEBITY
 DECK  ### Early D1 | -37.6% | W:– | MTF:-- | Fuzzy:88.3 | Industrials | SL:70.73 (-7.4%)
 RIG  ### Early D1 | -37.6% | W:– | MTF:-- | Fuzzy:60.2 | Energy | SL:4.22 (-11.7%)
 THRM  ### Early D1 | -37.6% | W:⚠ Dist | MTF:-- | Fuzzy:48.2 | Consumer Cyclical | SL:25.76 (-8.9%)
-OMXSTO:BOL  ### Early D1 | -36.9% | W:– | MTF:-- | Fuzzy:43.0 | -- | SL:421.34 (-6.2%)
+OMXSTO:BOL  ### Early D1 | -36.9% | W:– | MTF:-- | Fuzzy:43.0 | -- | SL:nan PRZEBITY
 INVX  ### Early D1 | -36.2% | W:⚠ Dist | MTF:-- | Fuzzy:56.6 | Industrials | SL:20.5 (-4.7%)
 GWRE  ### Early D1 | -35.9% | W:Spring | MTF:-- | Fuzzy:74.1* | Technology | SL:127.05 (-4.5%)
 EVH  ### Early D1 | -35.8% | W:– | MTF:-- | Fuzzy:29.0 | Industrials | SL:3.46 (-13.9%)
@@ -96,8 +99,8 @@ FRPT  ### Early D1 | -27.3% | W:– | MTF:-- | Fuzzy:59.5 | Consumer Defensive |
 RNG  ### Early D1 | -27.1% | W:SOS | MTF:-- | Fuzzy:70.1* | Technology | SL:65.94 (-7.7%)
 CVS  ### Early D1 | -26.8% | W:A+AR | MTF:-- | Fuzzy:42.2 | Consumer Defensive | SL:74.53 (-7.3%)
 CNS  ### Early D1 | -26.7% | W:SOS | MTF:-- | Fuzzy:40.1 | Financial Services | SL:60.31 (-4.1%)
-INMD  ### Early D1 | -26.7% | W:– | MTF:-- | Fuzzy:75.0* | Healthcare | SL:11.89 (-2.7%)
 PRDO  ### Early D1 | -26.7% | W:– | MTF:-- | Fuzzy:62.5 | Consumer Cyclical | SL:26.18 (-5.7%)
+INMD  ### Early D1 | -26.7% | W:– | MTF:-- | Fuzzy:75.0* | Healthcare | SL:11.89 (-2.7%)
 KRO  ### Early D1 | -26.4% | W:– | MTF:-- | Fuzzy:43.9 | Basic Materials | SL:6.2 (-7.0%)
 BPOP  ### Early D1 | -25.9% | W:– | MTF:-- | Fuzzy:51.8 | Financial Services | SL:126.94 (-3.4%)
 LSE:MNDI  ### Early D1 | -25.7% | W:Spring | MTF:-- | Fuzzy:38.6 | -- | SL:675.58 (-7.3%)
@@ -113,8 +116,9 @@ MCHB  ### Early D1 | -24.1% | W:SOS | MTF:-- | Fuzzy:46.8 | Financial Services |
 UMBF  ### Early D1 | -23.9% | W:– | MTF:-- | Fuzzy:46.7 | Financial Services | SL:111.11 (-4.0%)
 CFFN  ### Early D1 | -23.7% | W:– | MTF:-- | Fuzzy:16.3 | Financial Services | SL:6.72 (-4.0%)
 AX  ### Early D1 | -23.6% | W:– | MTF:-- | Fuzzy:50.4 | Financial Services | SL:74.01 (-8.4%)
+OSL:VAR  ### Early D1 | -23.6% | W:SC | MTF:-- | Fuzzy:32.1 | -- | SL:nan PRZEBITY
 FAF  ### Early D1 | -23.5% | W:Spring | MTF:-- | Fuzzy:19.9 | Financial Services | SL:56.48 (-5.8%)
-RPAY  ### Early D1 | -23.5% | W:A+AR | MTF:-- | Fuzzy:53.1 | Industrials | SL:3.09 (-15.8%)
+RPAY  ### Early D1 | -23.5% | W:A+AR | MTF:-- | Fuzzy:54.0 | Industrials | SL:3.09 (-15.8%)
 CRSR  ### Early D1 | -23.4% | W:– | MTF:-- | Fuzzy:41.2 | Technology | SL:10.43 (-9.1%)
 BBUC  ### Early D1 | -23.2% | W:– | MTF:-- | Fuzzy:25.4 | Consumer Cyclical | SL:26.43 (-9.2%)
 UNH  ### Early D1 | -23.1% | W:– | MTF:-- | Fuzzy:47.9 | Financial Services | SL:322.0 (-8.1%)
@@ -126,7 +130,7 @@ ABEV  ### Early D1 | -21.9% | W:– | MTF:-- | Fuzzy:65.6 | Consumer Defensive |
 PNTG  ### Early D1 | -21.6% | W:⚠ Dist | MTF:-- | Fuzzy:35.0 | Healthcare | SL:33.17 (-4.4%)
 CF  ### Early D1 | -21.5% | W:– | MTF:-- | Fuzzy:66.6 | Basic Materials | SL:103.4 (-6.6%)
 FNB  ### Early D1 | -21.5% | W:Spring | MTF:-- | Fuzzy:37.5 | Financial Services | SL:14.49 (-4.4%)
-EURONEXT:CA  ### Early D1 | -21.3% | W:– | MTF:-- | Fuzzy:25.2 | -- | SL:12.84 (-4.0%)
+EURONEXT:CA  ### Early D1 | -21.3% | W:– | MTF:-- | Fuzzy:25.2 | -- | SL:nan PRZEBITY
 FMNB  ### Early D1 | -21.2% | W:A+AR | MTF:-- | Fuzzy:33.0 | Financial Services | SL:12.35 (-2.4%)
 SPSC  ### Early D1 | -21.1% | W:– | MTF:-- | Fuzzy:63.6 | Technology | SL:72.97 (-4.2%)
 EQNR  ### Early D1 | -20.7% | W:– | MTF:-- | Fuzzy:53.1 | Energy | SL:35.02 (-9.1%)
@@ -140,39 +144,52 @@ NTRS  ### Early D1 | -19.2% | W:– | MTF:-- | Fuzzy:50.7 | Financial Services |
 OPRT  ### Early D1 | -19.0% | W:A+AR | MTF:-- | Fuzzy:61.5 | Financial Services | SL:9.6 (-11.2%)
 VNOM  ### Early D1 | -18.9% | W:– | MTF:-- | Fuzzy:42.4 | Energy | SL:37.01 (-6.8%)
 KEX  ### Early D1 | -18.9% | W:– | MTF:-- | Fuzzy:45.4 | Industrials | SL:118.7 (-7.1%)
-BME:CABK  ### Early D1 | -18.8% | W:Spring | MTF:-- | Fuzzy:27.5 | -- | SL:10.18 (-6.0%)
+BME:CABK  ### Early D1 | -18.8% | W:Spring | MTF:-- | Fuzzy:27.5 | -- | SL:nan PRZEBITY
 TXT  ### Early D1 | -18.8% | W:Spring | MTF:-- | Fuzzy:17.9 | Industrials | SL:74.65 (-9.4%)
-GPW:PEO  ### Early D1 | -18.7% | W:SC | MTF:-- | Fuzzy:35.2 | -- | SL:221.36 (-4.8%)
+GPW:PEO  ### Early D1 | -18.7% | W:SC | MTF:-- | Fuzzy:35.2 | -- | SL:nan PRZEBITY
 WLY  ### Early D1 | -18.6% | W:SC | MTF:-- | Fuzzy:42.5 | Communication Services | SL:44.44 (-4.2%)
 BC  ### Early D1 | -18.4% | W:– | MTF:-- | Fuzzy:18.2 | Industrials | SL:64.55 (-10.4%)
 FSCO  ### Early D1 | -18.1% | W:– | MTF:-- | Fuzzy:42.7 | Financial Services | SL:4.34 (-7.7%)
 CVBF  ### Early D1 | -17.4% | W:⚠ Dist | MTF:-- | Fuzzy:34.6 | Financial Services | SL:18.92 (-4.3%)
 XYZ  ### Early D1 | -16.8% | W:⚠ Dist | MTF:-- | Fuzzy:56.5 | Technology | SL:71.2 (-4.2%)
+OMXSTO:SCA_B  ### Early D1 | -16.8% | W:– | MTF:-- | Fuzzy:43.0 | -- | SL:nan PRZEBITY
 UBSI  ### Early D1 | -16.7% | W:– | MTF:-- | Fuzzy:41.7 | Financial Services | SL:39.62 (-4.9%)
 ACT  ### Early D1 | -16.0% | W:– | MTF:-- | Fuzzy:38.0 | Financial Services | SL:40.13 (-5.0%)
 SNA  ### Early D1 | -15.5% | W:– | MTF:-- | Fuzzy:55.5 | Industrials | SL:326.77 (-7.2%)
 VICI  ### Early D1 | -15.1% | W:– | MTF:-- | Fuzzy:49.6 | Real Estate | SL:22.78 (-5.4%)
+OSL:EQNR  ### Early D1 | -14.7% | W:– | MTF:-- | Fuzzy:45.2 | -- | SL:nan PRZEBITY
 BNY  ### Early D1 | -14.0% | W:– | MTF:-- | Fuzzy:19.1 | Financial Services | SL:131.52 (-7.4%)
 ORI  ### Early D1 | -13.8% | W:– | MTF:-- | Fuzzy:0.0 | Financial Services | SL:36.21 (-7.2%)
+XETR:SAP  ### Early D1 | -13.6% | W:SC | MTF:-- | Fuzzy:57.1 | -- | SL:nan PRZEBITY
+BME:UNI  ### Early D1 | -13.6% | W:Spring | MTF:-- | Fuzzy:31.9 | -- | SL:nan PRZEBITY
+OMXSTO:SEB_A  ### Early D1 | -13.5% | W:⚠ Dist | MTF:-- | Fuzzy:1.8 | -- | SL:nan PRZEBITY
 NEE  ### Early D1 | -13.1% | W:SC | MTF:-- | Fuzzy:7.7 | Utilities | SL:77.72 (-7.4%)
 WKC  ### Early D1 | -12.8% | W:– | MTF:-- | Fuzzy:23.1 | Energy | SL:33.65 (-5.1%)
 CTO  ### Early D1 | -12.7% | W:SC | MTF:-- | Fuzzy:34.6 | Real Estate | SL:18.32 (-4.1%)
-GPW:DNP  ### Early D1 | -12.4% | W:– | MTF:-- | Fuzzy:39.5 | -- | SL:34.1 (-8.7%)
-MCO  ### Early D1 | -10.4% | W:Faza B | MTF:-- | Fuzzy:51.8 | Industrials | SL:444.93 (-8.4%)
+GPW:DNP  ### Early D1 | -12.4% | W:– | MTF:-- | Fuzzy:39.5 | -- | SL:nan PRZEBITY
+XETR:BAS  ### Early D1 | -11.3% | W:– | MTF:-- | Fuzzy:29.3 | -- | SL:nan PRZEBITY
+EURONEXT:DSY  ### Early D1 | -11.1% | W:– | MTF:-- | Fuzzy:63.7 | -- | SL:nan PRZEBITY
 MRK  ### Early D1 | -10.4% | W:– | MTF:-- | Fuzzy:56.0 | Healthcare | SL:132.47 (-4.6%)
+MCO  ### Early D1 | -10.4% | W:Faza B | MTF:-- | Fuzzy:51.8 | Industrials | SL:444.93 (-8.4%)
 SEIC  ### Early D1 | -9.7% | W:⚠ Dist | MTF:-- | Fuzzy:67.5 | Financial Services | SL:93.81 (-6.9%)
 RS  ### Early D1 | -9.4% | W:– | MTF:-- | Fuzzy:53.9 | Industrials | SL:374.77 (-8.8%)
 ASH  ### Early D1 | -9.2% | W:Spring | MTF:-- | Fuzzy:38.4 | Consumer Cyclical | SL:69.99 (-2.5%)
+MIL:ENI  ### Early D1 | -9.2% | W:– | MTF:-- | Fuzzy:27.4 | -- | SL:nan PRZEBITY
 FDX  ### Early D1 | -9.1% | W:– | MTF:-- | Fuzzy:40.2 | Industrials | SL:285.57 (-8.3%)
 CNP  ### Early D1 | -8.7% | W:A+AR | MTF:-- | Fuzzy:35.5 | Utilities | SL:38.27 (-6.3%)
 ESNT  ### Early D1 | -8.4% | W:– | MTF:-- | Fuzzy:1.6 | Financial Services | SL:60.51 (-7.5%)
+BME:SAB  ### Early D1 | -8.3% | W:– | MTF:-- | Fuzzy:9.1 | -- | SL:nan PRZEBITY
+EURONEXT:TTE  ### Early D1 | -8.2% | W:Spring | MTF:-- | Fuzzy:36.6 | -- | SL:nan PRZEBITY
 BLK  ### Early D1 | -7.6% | W:– | MTF:-- | Fuzzy:24.8 | Financial Services | SL:1043.9 (-8.6%)
-GPW:PGE  ### Early D1 | -7.3% | W:– | MTF:-- | Fuzzy:29.5 | -- | SL:15.43 (-6.8%)
-MIL:TRN  ### Early D1 | -7.1% | W:– | MTF:-- | Fuzzy:29.9 | -- | SL:9.03 (-5.4%)
+GPW:PGE  ### Early D1 | -7.3% | W:– | MTF:-- | Fuzzy:29.5 | -- | SL:nan PRZEBITY
+MIL:TRN  ### Early D1 | -7.1% | W:– | MTF:-- | Fuzzy:29.9 | -- | SL:nan PRZEBITY
 DUKU  ### Early D1 | -6.6% | W:– | MTF:-- | Fuzzy:11.8 | Utilities | SL:49.48 (-4.0%)
+OMXSTO:SWED_A  ### Early D1 | -6.5% | W:– | MTF:-- | Fuzzy:15.0 | -- | SL:nan PRZEBITY
 D  ### Early D1 | -6.4% | W:Spring | MTF:-- | Fuzzy:8.2 | Utilities | SL:61.7 (-7.9%)
 ITW  ### Early D1 | -6.3% | W:– | MTF:-- | Fuzzy:50.5 | Industrials | SL:260.47 (-7.3%)
 LAMR  ### Early D1 | -5.2% | W:– | MTF:-- | Fuzzy:37.2 | Real Estate | SL:143.13 (-6.9%)
-XETR:DHL  ### Early D1 | -5.0% | W:A+AR | MTF:-- | Fuzzy:20.6 | -- | SL:54.59 (-6.8%)
+XETR:DHL  ### Early D1 | -5.0% | W:A+AR | MTF:-- | Fuzzy:20.6 | -- | SL:nan PRZEBITY
 CNK  ### Early D1 | -4.0% | W:– | MTF:-- | Fuzzy:32.2 | Consumer Cyclical | SL:35.71 (-10.5%)
+OSL:DNB  ### Early D1 | -3.8% | W:– | MTF:-- | Fuzzy:4.0 | -- | SL:nan PRZEBITY
 CP  ### Early D1 | -3.7% | W:– | MTF:-- | Fuzzy:20.1 | Industrials | SL:85.69 (-8.1%)
+BME:ELE  ### Early D1 | -3.5% | W:– | MTF:-- | Fuzzy:28.6 | -- | SL:nan PRZEBITY

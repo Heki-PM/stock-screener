@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-25T12:07:38.701847",
-  "elapsed_min": 6.3,
+  "generated_at": "2026-12-28T12:06:30.570515",
+  "elapsed_min": 5.1,
   "total_scanned": 6880,
-  "weekly_signals": 854,
+  "weekly_signals": 798,
   "main_total": 30,
-  "full_total": 652,
+  "full_total": 598,
   "mtf_high_count": 3,
   "monthly_risk_count": 19,
   "fuzzy_rescue_count": 7,
@@ -17,10 +17,10 @@
     "eu_price": 85.61,
     "eu_sma50w": 86.68
   },
-  "early_total": 173,
+  "early_total": 190,
   "earnings_warn_count": 0,
   "closed_weekly_bar": false,
-  "fund_source_sec": 648,
+  "fund_source_sec": 649,
   "fund_sec_foreign": 90,
   "data_quality": {
     "level": "ok",
@@ -29,7 +29,7 @@
     "main_no_sector_pct": 3.3,
     "main_no_eps": 5,
     "main_incomplete": 5,
-    "full_total": 652,
-    "full_incomplete_pct": 22.5
+    "full_total": 598,
+    "full_incomplete_pct": 15.4
   }
 }
