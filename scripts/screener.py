@@ -1642,6 +1642,8 @@ SEC_MIN_IC_SHARE   = 0.05
 # Przepływ (przychody, zysk…) kończący się tyle dni przed bilansem = stara nazwa pozycji -> brak danych.
 # Rok obrotowy może kończyć się do ~9 mies. przed ostatnim bilansem kwartalnym.
 SEC_MAX_FLOW_LAG_DAYS = 300
+# TTM liczony jako rok + bieżące miesiące - te same miesiące rok temu (_sec_ttm_rolled) musi kończyć się blisko bilansu
+SEC_MAX_ROLLED_LAG_DAYS = 100
 
 _sec_lock        = _threading.Lock()
 _sec_last_call   = [0.0]
@@ -1833,6 +1835,56 @@ def _sec_ttm(quarters, annual):
     return None, None
 
 
+def _sec_ttm_rolled(facts, concepts, unit, taxonomy, after, bs_end, non_negative=False):
+    """
+    TTM = ostatni rok obrotowy + bieżące miesiące narastająco - te same miesiące rok temu. Zwraca (val, end) albo None.
+    Dla spółek, u których nie da się złożyć 4 kwartałów: luka w danych (ALNY, CAVA) albo zmiana nazwy pozycji w trakcie
+    roku (MDRR: rok 2025 pod starą nazwą, 2026 pod nową -> przychody 10,4 mln zamiast 7,5 mln).
+    Rok i bieżący okres mogą mieć różne nazwy tylko wtedy, gdy obie podają te same kwoty (±0,5%) w co najmniej
+    2 wspólnych okresach z ostatnich ~2 lat i w żadnym się nie różnią.
+    after: szukamy tylko okresów późniejszych niż ta data. non_negative: dla przychodów i kosztów część okresu nie może
+    być większa niż całość – inaczej kwoty mają różny zakres (GDC; OPTT: rok 0,7 mln, a samo półrocze 1,6 mln).
+    """
+    by_name = {}
+    for c in concepts:
+        rows = {(r["start"], r["end"]): float(r["val"])
+                for r in _sec_facts(facts, c, unit, taxonomy) if r.get("start")}
+        if rows:
+            by_name[c] = rows
+
+    def _same_item(new, old):
+        common = [k for k in new if k in old and _days(k[1], bs_end) <= 800]
+        return len(common) >= 2 and all(
+            abs(new[k] - old[k]) <= 0.005 * max(abs(new[k]), abs(old[k])) for k in common)
+
+    def _whole(rows, start, end, total):
+        """Żaden krótszy okres zawarty w (start, end) nie przekracza sumy za cały ten okres."""
+        return all(v <= total * 1.005 for (s, e), v in rows.items() if s >= start and e <= end)
+
+    best = None
+    for c, new in by_name.items():
+        current = [(s, e, v) for (s, e), v in new.items()
+                   if e > after and 0 <= _days(e, bs_end) <= SEC_MAX_ROLLED_LAG_DAYS and 80 <= _days(s, e) <= 290]
+        if not current:
+            continue
+        for d, old in by_name.items():
+            if d != c and not _same_item(new, old):
+                continue
+            for (ys, ye), year in old.items():
+                if not 350 <= _days(ys, ye) <= 380:
+                    continue
+                for s, e, v in current:
+                    if not 0 <= _days(ye, s) <= 4 or (best and e <= best[1]):
+                        continue                # bieżący okres ma zaczynać się zaraz po roku obrotowym
+                    for (ps, pe), prev in new.items():
+                        if abs(_days(ps, ys)) <= 4 and abs(_days(pe, e) - 365) <= 8:
+                            if not non_negative or (year >= prev and _whole(old, ys, ye, year) and
+                                                    _whole(new, ps, pe, prev) and _whole(new, s, e, v)):
+                                best = (year + v - prev, e)
+                            break
+    return best
+
+
 def _sec_instant(facts, concepts, unit="USD", taxonomy="us-gaap"):
     """Najnowsza wartość pozycji bilansowej (stan na dzień). Zwraca (val, end) albo (None, None)."""
     best = None
@@ -1894,7 +1946,7 @@ _SEC_CASH    = ["CashAndCashEquivalentsAtCarryingValue", "Cash",
 # Wskaźniki (QR, D/E, marża, ROIC) są niezależne od waluty. EPS i przychody zostają w walucie
 # sprawozdania (pole fin_currency) i dotyczą akcji ZWYKŁEJ, nie ADR -> kapitalizacja z Yahoo fast_info.
 SEC_FOREIGN_FORMS          = ("20-F", "40-F", "20-F/A", "40-F/A")
-SEC_PARSER_VERSION         = 4     # zmiana -> rekordy i odmowy policzone starszym parserem pobieramy ponownie
+SEC_PARSER_VERSION         = 5     # zmiana -> rekordy i odmowy policzone starszym parserem pobieramy ponownie
 SEC_MAX_STALE_DAYS_FOREIGN = 500   # raport roczny publikowany do 4 mies. po końcu roku obrotowego
 
 _SEC_CONCEPTS = {
@@ -2086,7 +2138,16 @@ def sec_parse_companyfacts(facts):
         v, e = _sec_ttm(quarters, annual)
         return (None, None) if e and _days(e, bs_end) > SEC_MAX_FLOW_LAG_DAYS else (v, e)
 
-    sales, sales_end = _ttm(rev_q, rev_a)
+    def _ttm_fresh(key, quarters, annual):
+        """Jak _ttm, ale gdy wynik jest starszy niż bilans, próbuje policzyć świeższy (_sec_ttm_rolled).
+        EPS i zysk netto celowo tędy nie idą: split zmieniłby liczbę akcji między rokiem a bieżącymi miesiącami."""
+        v, e = _ttm(quarters, annual)
+        if e and e >= bs_end:
+            return v, e
+        return _sec_ttm_rolled(facts, C[key], cur, tx, e or "", bs_end,
+                               non_negative=key in ("revenue", "cogs")) or (v, e)
+
+    sales, sales_end = _ttm_fresh("revenue", rev_q, rev_a)
     eps_ttm, _ = _ttm(eps_q, eps_a)
     if sales is None and eps_ttm is None:
         return None, "brak_przychodow_i_eps"
@@ -2107,19 +2168,27 @@ def sec_parse_companyfacts(facts):
     de = round(debt / eq, 3) if debt is not None and eq and eq > 0 else None
 
     # Marża brutto (TTM, a gdy brak – rok obrotowy); licznik i mianownik z tego samego okresu
-    gp, gp_end = _ttm(gp_q, gp_a)
-    if gp is None or gp_end != sales_end:
-        cogs, cogs_end = _ttm(cogs_q, cogs_a)
-        gp = sales - cogs if cogs is not None and sales and cogs_end == sales_end else None
-    gm = round(gp / sales, 4) if gp is not None and sales else None
+    def _gross_margin(rev, gross, cost):
+        (r, r_end), (g, g_end) = rev, gross
+        if g is None or g_end != r_end:
+            k, k_end = cost
+            g = r - k if k is not None and r and k_end == r_end else None
+        return round(g / r, 4) if g is not None and r else None
+
+    gm = _gross_margin((sales, sales_end), _ttm_fresh("gp", gp_q, gp_a), _ttm_fresh("cogs", cogs_q, cogs_a))
+    # Przychody świeższe niż koszty (AEHL) albo zysk brutto większy od przychodów (HCTI: rok zgłoszony w złej skali)
+    # -> marża z ostatniego wspólnego okresu, jak bez uzupełniania
+    if gm is None or gm > 1:
+        gm = _gross_margin(_ttm(rev_q, rev_a), _ttm(gp_q, gp_a), _ttm(cogs_q, cogs_a))
 
     # ROIC = EBIT*(1-t) / (aktywa - zob. bieżące - gotówka) – ten sam wzór co _calc_roic
     roic = None
-    ebit, _ = _ttm(op_q, op_a)
+    ebit, _ = _ttm_fresh("op", op_q, op_a)
     if ebit is not None:
         tax_rate = 0.21
-        tp, _ = _ttm(tax_q, tax_a)
-        pt, _ = _ttm(pt_q, pt_a)
+        (tp, tp_end), (pt, pt_end) = _ttm_fresh("tax", tax_q, tax_a), _ttm_fresh("pretax", pt_q, pt_a)
+        if tp_end != pt_end:        # podatek i zysk z różnych okresów -> stawka jak bez uzupełniania
+            (tp, _), (pt, _) = _ttm(tax_q, tax_a), _ttm(pt_q, pt_a)
         if tp and pt and pt != 0:
             tax_rate = max(0.0, min(0.5, tp / pt))
         ic = assets - (cl or 0.0) - cash
